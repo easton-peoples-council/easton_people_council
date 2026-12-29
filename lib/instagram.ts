@@ -41,7 +41,7 @@ export async function getInstagramPosts(): Promise<InstagramPost[]> {
   const url = process.env.BEHOLD_FEED_URL;
   if (!url?.startsWith("http")) return [];
   try {
-    const res = await fetch(url, { next: { revalidate: 600 } });
+    const res = await fetch(url, { next: { revalidate: 86400 } });
     if (!res.ok) throw new Error(`Behold responded ${res.status}`);
     const data = (await res.json()) as { posts?: BeholdPost[] };
     return (data?.posts ?? [])
